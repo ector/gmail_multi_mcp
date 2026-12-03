@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gmail-multi-mcp"
+version = "0.1.0"
+description = "Secure MCP server connecting multiple Gmail accounts via OAuth 2.0 (PKCE, encrypted token storage, least-privilege scopes)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "mcp>=2.3,<3",
+  "google-auth>=2.40",
+  "google-auth-oauthlib>=1.2",
+  "httpx>=0.27",
+  "cryptography>=43",
+  "keyring>=25",
+  "pydantic>=2.7",
+]
+
+[project.scripts]
+gmail-multi-mcp = "gmail_multi_mcp.server:main"
+gmail-multi-mcp-auth = "gmail_multi_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gmail_multi_mcp"]
